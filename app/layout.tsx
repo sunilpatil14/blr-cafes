@@ -3,6 +3,7 @@ import { Fraunces, DM_Sans } from "next/font/google";
 import { BRAND, TAGLINE } from "@/lib/brand";
 import "./globals.css";
 
+
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
@@ -21,6 +22,9 @@ export const metadata: Metadata = {
   ),
   title: { default: `${BRAND} | ${TAGLINE}`, template: `%s | ${BRAND}` },
   description: "Discover cafes in Bengaluru: hours, details and directions.",
+  verification: {
+  google: "gurY8iIvM85geTN3xiLWnaGRpKGOObIukg4jw0A_23g",
+  },
 };
 
 export default function RootLayout({
