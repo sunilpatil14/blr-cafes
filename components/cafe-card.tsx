@@ -9,6 +9,7 @@ import type { Cafe } from "@/lib/cafes";
 import { getFeatured } from "@/lib/featured";
 import { prettyHours } from "@/lib/hours";
 import type { OpenInfo } from "@/lib/open-now";
+import { nearArea } from "@/lib/area";
 
 const DOT: Record<OpenInfo["state"], string> = {
   open: "bg-sky-deep",
@@ -72,7 +73,7 @@ export function CafeCard({
           <p className="mt-1 flex items-start gap-1.5 text-sm text-muted-foreground">
             <MapPin className="mt-0.5 size-4 shrink-0" />
             <span className="line-clamp-1">
-              {cafe.address || "Tap for location & directions"}
+                {cafe.address || nearArea(cafe) || "Tap for location & directions"}
             </span>
           </p>
 

@@ -24,6 +24,7 @@ import { prettyHours } from "@/lib/hours";
 import { directionsUrl, placeUrl } from "@/lib/places";
 import type { Metadata } from "next";
 import { BRAND } from "@/lib/brand";
+import { nearArea } from "@/lib/area";
 
 
 
@@ -56,7 +57,7 @@ export async function generateMetadata({
   const c = snapshotCafe(id);
   if (!c) return {};
 
-  const where = c.address || "Bengaluru";
+  const where = c.address || nearArea(c) || "Bengaluru";
   const description = `${c.name}, ${where}. Hours, details and directions.`;
 
   return {
@@ -87,7 +88,7 @@ export default async function CafeDetailPage({
   if (!cafe) notFound();
 
   const extra = getFeatured(id, cafe.name);
-  const address = cafe.address || (await reverseGeocode(cafe.lat, cafe.lng));
+  const address = cafe.address || nearArea(cafe);
   const images = extra?.images ?? [];
   const website = cafe.website?.startsWith("http") ? cafe.website : undefined;
   const hoursLines = cafe.openingHours
