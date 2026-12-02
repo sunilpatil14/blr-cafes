@@ -10,7 +10,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { FEATURED_AREAS, PLACES, placeLabel, type Place } from "@/data/places";     
+import { FEATURED_AREAS, PLACES, areaHref, placeLabel, type Place } from "@/data/places";
 
 /* ---------- 1. the statement ---------- */
 
@@ -91,7 +91,7 @@ function Row({ place, n }: { place: Place; n: number }) {
       >
         <motion.div initial="rest" animate="rest" whileHover="hover" whileTap="hover">
           <Link
-            href={`/cafes?lat=${place.lat}&lng=${place.lng}&name=${encodeURIComponent(placeLabel(place))}`}
+            href={areaHref(place)}
             className="relative flex items-baseline gap-4 overflow-hidden px-4 py-5 sm:gap-6 sm:px-6 sm:py-6"
           >
             {/* colour sweep */}

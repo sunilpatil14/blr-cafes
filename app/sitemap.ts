@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import snapshot from "@/data/cafes-bengaluru.json";
-import { PLACES, placeLabel } from "@/data/places";
+import { PLACES,areaHref} from "@/data/places";
 import { getFeatured } from "@/lib/featured";
 
 const base = process.env.VERCEL_PROJECT_PRODUCTION_URL
@@ -12,8 +12,8 @@ const xml = (s: string) => s.replace(/&/g, "&amp;");
 type Row = { id: string; name: string; address?: string; openingHours?: string };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const areas = PLACES.filter((p) => p.name !== "Bengaluru").map((p) => ({
-    url: xml(`${base}/cafes?lat=${p.lat}&lng=${p.lng}&name=${encodeURIComponent(placeLabel(p))}`),
+    const areas = PLACES.filter((p) => p.name !== "Bengaluru").map((p) => ({
+    url: `${base}${areaHref(p)}`,
     changeFrequency: "weekly" as const,
     priority: 0.7,
   }));

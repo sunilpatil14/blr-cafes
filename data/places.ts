@@ -53,3 +53,11 @@ export const FEATURED_AREAS = [
   "Whitefield",
   "Malleshwaram",
 ];
+
+export const slugify = (s: string) =>
+  s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+export const areaSlug = (p: Place) => slugify(p.name);
+export const areaHref = (p: Place) => `/area/${areaSlug(p)}`;
+export const placeBySlug = (slug: string) =>
+  PLACES.find((p) => areaSlug(p) === slug) ?? null;

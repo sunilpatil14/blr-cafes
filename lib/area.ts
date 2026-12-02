@@ -1,4 +1,4 @@
-import { PLACES } from "@/data/places";
+import { PLACES, type Place } from "@/data/places";
 
 const AREAS = PLACES.filter((p) => p.name !== "Bengaluru");
 
@@ -21,4 +21,12 @@ export function nearArea(c: { lat: number; lng: number }): string {
   if (best.d <= 2.5) return `Near ${best.name}`;
   if (best.d <= 30) return "Bengaluru";
   return ""; // too far from any listed area: don't guess
+}
+
+export function nearbyAreas(from: Place, n = 6): Place[] {
+  return AREAS.filter((a) => a.name !== from.name)
+    .map((a) => ({ a, d: km(from.lat, from.lng, a.lat, a.lng) }))
+    .sort((x, y) => x.d - y.d)
+    .slice(0, n)
+    .map((x) => x.a);
 }

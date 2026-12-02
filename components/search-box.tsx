@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GlassRoot, glassProps } from "@/components/liquid-glass-root";
-import { PLACES, placeLabel, type Place } from "@/data/places";
+import { PLACES, areaHref, placeLabel, type Place } from "@/data/places";
 
 type CafeHit = { type: "cafe"; id: string; name: string; address: string; featured: boolean };
 type ChainHit = { type: "chain"; key: string; name: string; count: number };
@@ -88,10 +88,7 @@ export function SearchBox() {
   function choose(opt: Option) {
     setOpen(false);
     if (opt.kind === "place") {
-      const p = opt.place;
-      router.push(
-        `/cafes?lat=${p.lat}&lng=${p.lng}&name=${encodeURIComponent(placeLabel(p))}`
-      );
+      router.push(areaHref(opt.place));
     } else if (opt.kind === "cafe") {
       router.push(`/cafes/${opt.cafe.id}`);
         } else if (opt.kind === "chain") {

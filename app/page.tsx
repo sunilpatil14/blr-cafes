@@ -8,7 +8,7 @@ import { IntroLoader } from "@/components/intro-loader";
 import { SavedLink } from "@/components/saved-link";
 import { SearchBox } from "@/components/search-box";
 import { GlassRoot, glassProps } from "@/components/liquid-glass-root";
-import { FEATURED_AREAS, PLACES, placeLabel, type Place } from "@/data/places";
+import { FEATURED_AREAS, PLACES, areaHref, placeLabel, type Place } from "@/data/places";
 import { Editorial } from "@/components/editorial";
 import { BRAND } from "@/lib/brand";
 import { Wordmark } from "@/components/wordmark";
@@ -108,7 +108,7 @@ function Shop({
       transition={{ type: "spring", stiffness: 90, damping: 16, delay: 1.1 + i * 0.1 }}
     >
       <Link
-        href={`/cafes?lat=${place.lat}&lng=${place.lng}&name=${encodeURIComponent(placeLabel(place))}`}
+        href={areaHref(place)}
         aria-label={`Cafes in ${place.name}`}
         className="group block"
       >
