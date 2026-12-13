@@ -17,5 +17,19 @@
       ],
       "updatedAt": "11 Nov 2026"
     }
-  }
+  },
+  {
+    "match": [
+      "cafecoffeeday",
+      "cafcoffeeday",
+      "coffeeday",
+      "ccd",
+      "cafecoffeday",
+      "cafcoffeday"
+    ]
+  },
+  { "match": ["starbucks"] },
+  { "match": ["chaipoint", "tandoorchaipoint"] },
+  { "match": ["barista"] },
+  { "match": ["chaayos"] }
 ]
